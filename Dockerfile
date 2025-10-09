@@ -262,7 +262,9 @@ VOLUME ["/usr/src/paperless/data", \
         "/usr/src/paperless/export"]
 
 # Fix s6-overlay permission issue
-RUN chmod +x /etc/s6-overlay/s6-rc.d/init-start/run
+RUN find /etc/s6-overlay -type f -name "*.sh" -exec chmod +x {} \; \
+    && find /etc/s6-overlay -type f -name "run" -exec chmod +x {} \;
+
 
 ENTRYPOINT ["/init"]
 
